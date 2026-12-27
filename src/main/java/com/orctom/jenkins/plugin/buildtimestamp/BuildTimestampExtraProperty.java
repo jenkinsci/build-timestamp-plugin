@@ -3,6 +3,7 @@ package com.orctom.jenkins.plugin.buildtimestamp;
 import hudson.Extension;
 import hudson.model.AbstractDescribableImpl;
 import hudson.model.Descriptor;
+import java.util.Objects;
 import org.jenkinsci.Symbol;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
@@ -66,14 +67,14 @@ public class BuildTimestampExtraProperty extends AbstractDescribableImpl<BuildTi
 
 		if (!key.equals(buildTimestampExtraProperty.key)) return false;
 		if (!value.equals(buildTimestampExtraProperty.value)) return false;
-		return shiftExpression.equals(buildTimestampExtraProperty.shiftExpression);
+		return Objects.equals(shiftExpression, buildTimestampExtraProperty.shiftExpression);
 	}
 
 	@Override
 	public int hashCode() {
 		int result = key.hashCode();
 		result = 31 * result + value.hashCode();
-		result = 31 * result + shiftExpression.hashCode();
+		result = 31 * result + Objects.hashCode(shiftExpression);
 		return result;
 	}
 
