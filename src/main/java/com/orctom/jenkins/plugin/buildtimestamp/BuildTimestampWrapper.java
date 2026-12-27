@@ -1,12 +1,14 @@
 package com.orctom.jenkins.plugin.buildtimestamp;
 
 import hudson.Extension;
+import hudson.XmlFile;
 import hudson.model.AbstractProject;
 import hudson.model.Descriptor;
 import hudson.tasks.BuildWrapper;
 import hudson.tasks.BuildWrapperDescriptor;
 import hudson.util.ComboBoxModel;
 import hudson.util.FormValidation;
+import hudson.util.XStream2;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import org.jenkinsci.Symbol;
@@ -28,6 +30,18 @@ public class BuildTimestampWrapper extends BuildWrapper {
 	@Extension
 	@Symbol("buildTimestamp")
 	public static final class DescriptorImpl extends BuildWrapperDescriptor {
+
+		private static final XStream2 XSTREAM = new XStream2();
+
+		static {
+			// Versions through 1.0.2 saved extra timestamps as Tuple.
+			XSTREAM.addCompatibilityAlias("com.orctom.jenkins.plugin.buildtimestamp.Tuple", BuildTimestampExtraProperty.class);
+		}
+
+		@Override
+		protected XmlFile getConfigFile() {
+			return new XmlFile(XSTREAM, super.getConfigFile().getFile());
+		}
 
 		private boolean enableBuildTimestamp = true;
 		private String timezone = TimeZone.getDefault().getID();
