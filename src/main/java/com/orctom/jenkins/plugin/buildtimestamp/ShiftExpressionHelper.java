@@ -8,7 +8,7 @@ public class ShiftExpressionHelper {
     public static final Pattern shiftExpressionPattern = Pattern.compile("^([+-]) (\\d+) days (\\d+) hours (\\d+) minutes$");
 
     public static boolean isShiftExpressionValid(String shiftExpression) {
-        return shiftExpression == null || shiftExpression == "" || shiftExpressionPattern.matcher(shiftExpression).matches();
+        return shiftExpression == null || shiftExpression.isEmpty() || shiftExpressionPattern.matcher(shiftExpression).matches();
     }
 
     public static Calendar doShift(Calendar timestamp, String shiftExpression) {
