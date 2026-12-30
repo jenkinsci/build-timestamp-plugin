@@ -11,7 +11,15 @@ Set the timezone to corresponding city, such as `America/New_York` to display Da
 
 ## More vars and formats
 
-Add more var names and formats if you need.
+If a script expects the old `BUILD_ID` format, open **Manage Jenkins → System → Build Timestamp**.
+Under **Export more variables**, click **Add**.
+
+- Set **Name** to `BUILD_CREATED_TIMESTAMP`.
+- Set **Pattern** to `yyyy-MM-dd_HH-mm-ss`.
+- Set **Shift timestamp** to `- 0 days 0 hours 0 minutes`.
+
+Save the configuration and use `BUILD_CREATED_TIMESTAMP` in your script.
+It gives you the current build's timestamp in the plugin's time zone without changing `BUILD_ID`.
 
 ## Optional date/time shift
 
