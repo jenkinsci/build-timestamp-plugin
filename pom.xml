@@ -17,12 +17,12 @@
         <url>https://github.com/${gitHubRepo}</url>
         <connection>scm:git:https://github.com/${gitHubRepo}</connection>
         <developerConnection>scm:git:git@github.com:${gitHubRepo}.git</developerConnection>
-        <tag>${scmTag}</tag>
+        <tag>build-timestamp-1.1.2</tag>
     </scm>
 
     <properties>
         <revision>1.1.2</revision>
-        <changelist>-SNAPSHOT</changelist>
+        <changelist></changelist>
         <gitHubRepo>jenkinsci/build-timestamp-plugin</gitHubRepo>
         <!-- https://www.jenkins.io/doc/developer/plugin-development/choosing-jenkins-baseline/ -->
         <jenkins.baseline>2.479</jenkins.baseline>
